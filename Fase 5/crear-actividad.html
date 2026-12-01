@@ -4,47 +4,78 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SportMatch - Crear actividad</title>
-  <link rel="stylesheet" href="style.css">
+
+  <!-- Estilos EXTERNOS: hoja compartida por todas las páginas -->
+  <link rel="stylesheet" href="css/estilos.css">
+
+  <!-- Estilos INTERNOS: solo afectan a crear-actividad.html -->
+  <style>
+    /* Bloque: distribución formulario + mapa en dos columnas */
+    .crear-actividad {
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+      align-items: flex-start;
+    }
+
+    .crear-actividad__panel {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    /* Bloque: mapa del evento */
+    .mapa__vista {
+      background: #e6efe3;
+      height: 300px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+    }
+  </style>
 </head>
 <body>
 
-  <header>
-    <a class="logo" href="inicio.html"><span>●</span> SportMatch</a>
-    <nav>
-      <a href="inicio.html">Explorar actividades</a>
-      <a href="perfil.html"></a>
+  <!-- ===== CABECERA ===== -->
+  <header class="cabecera" id="cabecera-principal">
+    <a class="logo" href="inicio.html"><span class="logo__icono">●</span> SportMatch</a>
+    <nav class="navegacion" id="navegacion-principal" aria-label="Navegación principal">
+      <a class="navegacion__enlace" href="inicio.html">Explorar actividades</a>
+      <a class="navegacion__enlace" href="perfil.html"></a>
       <a class="avatar" href="perfil.html">A</a>
     </nav>
   </header>
 
-  <main>
-    <div style="display:flex; gap:25px; flex-wrap:wrap; align-items:flex-start;">
+  <!-- ===== CONTENIDO ===== -->
+  <main class="contenido" id="contenido-principal">
+    <div class="crear-actividad">
 
       <!-- Formulario -->
-      <div class="caja" style="flex:1; min-width:300px;">
+      <section class="panel crear-actividad__panel" id="panel-formulario">
         <h1>Crear actividad</h1>
         <p>Crea un evento deportivo y deja que otros jugadores se apunten.</p>
 
-        <form action="#" method="post">
-          <label for="nombre">Nombre de la actividad</label>
-          <input type="text" id="nombre" name="nombre" placeholder="Ej. Fútbol 7 de los jueves">
+        <form class="formulario" id="formulario-actividad" action="#" method="post">
+          <label class="formulario__etiqueta" for="nombre">Nombre de la actividad</label>
+          <input class="formulario__control" type="text" id="nombre" name="nombre" placeholder="Ej. Fútbol 7 de los jueves">
 
-          <label for="lugar">Lugar</label>
-          <input type="text" id="lugar" name="lugar" placeholder="Busca una pista o dirección">
+          <label class="formulario__etiqueta" for="lugar">Lugar</label>
+          <input class="formulario__control" type="text" id="lugar" name="lugar" placeholder="Busca una pista o dirección">
 
-          <div class="fila">
-            <div>
-              <label for="fecha">Fecha</label>
-              <input type="date" id="fecha" name="fecha">
+          <div class="formulario__fila">
+            <div class="formulario__campo">
+              <label class="formulario__etiqueta" for="fecha">Fecha</label>
+              <input class="formulario__control" type="date" id="fecha" name="fecha">
             </div>
-            <div>
-              <label for="hora">Hora</label>
-              <input type="time" id="hora" name="hora">
+            <div class="formulario__campo">
+              <label class="formulario__etiqueta" for="hora">Hora</label>
+              <input class="formulario__control" type="time" id="hora" name="hora">
             </div>
           </div>
 
-          <label for="deporte">Deporte</label>
-          <select id="deporte" name="deporte">
+          <label class="formulario__etiqueta" for="deporte">Deporte</label>
+          <select class="formulario__control" id="deporte" name="deporte">
             <option value="">Selecciona un deporte</option>
             <option>Fútbol</option>
             <option>Pádel</option>
@@ -53,32 +84,33 @@
             <option>Ciclismo</option>
           </select>
 
-          <label for="descripcion">Sobre el evento</label>
-          <textarea id="descripcion" name="descripcion" placeholder="Nivel, material necesario, normas del grupo..."></textarea>
+          <label class="formulario__etiqueta" for="descripcion">Sobre el evento</label>
+          <textarea class="formulario__control formulario__control--area" id="descripcion" name="descripcion" placeholder="Nivel, material necesario, normas del grupo..."></textarea>
 
-          <button class="boton" type="submit">+ Crear actividad</button>
+          <button class="boton formulario__boton" type="submit">+ Crear actividad</button>
         </form>
-      </div>
+      </section>
 
       <!-- Mapa -->
-      <div class="caja" style="flex:1; min-width:300px;">
+      <section class="panel crear-actividad__panel mapa" id="panel-mapa">
         <h2>Ubicación del evento</h2>
         <!-- Aquí puedes poner un iframe de Google Maps -->
-        <div style="background:#e6efe3; height:300px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:3rem;">
-          
+        <div class="mapa__vista" id="mapa-evento">
         </div>
-        <p style="margin-top:10px;">Polideportivo Municipal, El Puerto de Santa María</p>
-      </div>
+        <!-- Estilo EN LÍNEA: separación puntual de esta dirección -->
+        <p class="mapa__direccion" style="margin-top:10px;">Polideportivo Municipal, El Puerto de Santa María</p>
+      </section>
 
     </div>
   </main>
 
-  <footer>
+  <!-- ===== PIE DE PÁGINA ===== -->
+  <footer class="pie" id="pie-principal">
     <span>© 2026 SportMatch · Actividades y amigos</span>
-    <nav>
-      <a href="#">Ayuda</a>
-      <a href="#">Privacidad</a>
-      <a href="#">Contacto</a>
+    <nav class="navegacion navegacion--pie" id="navegacion-pie" aria-label="Enlaces del pie">
+      <a class="navegacion__enlace" href="#">Ayuda</a>
+      <a class="navegacion__enlace" href="#">Privacidad</a>
+      <a class="navegacion__enlace" href="#">Contacto</a>
     </nav>
   </footer>
 

@@ -4,41 +4,48 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SportMatch - TÍTULO DE LA PÁGINA</title>
-  <link rel="stylesheet" href="style.css">
+
+  <!-- Estilos EXTERNOS -->
+  <link rel="stylesheet" href="css/estilos.css">
+
+  <!-- Estilos INTERNOS -->
+  <style>
+    .plantilla__subtitulo {
+      margin-bottom: 20px;
+    }
+  </style>
 </head>
 <body>
 
-  <!-- ===== HEADER  ===== -->
-  <header>
-    <a class="logo" href="inicio.html"><span>●</span> SportMatch</a>
-    <nav>
-      <a href="inicio.html">Explorar actividades</a>
-      <a href="perfil.html"></a>
+  <!-- ===== CABECERA ===== -->
+  <header class="cabecera" id="cabecera-principal">
+    <a class="logo" href="inicio.html"><span class="logo__icono">●</span> SportMatch</a>
+    <nav class="navegacion" id="navegacion-principal" aria-label="Navegación principal">
+      <a class="navegacion__enlace" href="inicio.html">Explorar actividades</a>
+      <a class="navegacion__enlace" href="perfil.html"></a>
       <a class="avatar" href="perfil.html">A</a>
     </nav>
   </header>
 
-  <!-- ===== CONTENIDO (lo único que cambia) ===== -->
-  <main>
+  <!-- ===== CONTENIDO===== -->
+  <main class="contenido" id="contenido-principal">
 
     <h1>Título</h1>
-    <p>Subtítulo o descripción.</p>
+    <p class="plantilla__subtitulo">Subtítulo o descripción.</p>
 
-    <div class="caja">
+    <div class="panel" style="min-height:120px;">
       Contenido aquí
     </div>
 
   </main>
 
-  <!-- ===== FOOTER  ===== -->
-
-
-  <footer>
+  <!-- ===== PIE DE PÁGINA ===== -->
+  <footer class="pie" id="pie-principal">
     <span>© 2026 SportMatch · Actividades y amigos</span>
-    <nav>
-      <a href="#">Ayuda</a>
-      <a href="#">Privacidad</a>
-      <a href="#">Contacto</a>
+    <nav class="navegacion navegacion--pie" id="navegacion-pie" aria-label="Enlaces del pie">
+      <a class="navegacion__enlace" href="#">Ayuda</a>
+      <a class="navegacion__enlace" href="#">Privacidad</a>
+      <a class="navegacion__enlace" href="#">Contacto</a>
     </nav>
   </footer>
 
